@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог запчастей — РемЗона Набережные Челны</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111111'/%3E%3Crect x='2' y='2' width='60' height='60' fill='none' stroke='%23B81D24' stroke-width='4'/%3E%3Ctext x='32' y='43' font-family='Arial Black, sans-serif' font-weight='900' font-size='28' text-anchor='middle' fill='%23FFFFFF'%3EР%3Ctspan fill='%23B81D24'%3EЗ%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="container header-inner">
+        <div class="header-left">
+            <a href="index.html" class="logo font-head">РЕМ<span>ЗОНА</span></a>
+            <div class="live-status font-mono">
+                <span id="status-dot" class="dot"></span>
+                <span id="status-text">ПН–ПТ 08:00–17:00 • ЧЕЛНЫ</span>
+            </div>
+        </div>
+        <nav class="nav">
+            <a href="index.html">← На главную</a>
+            <a href="index.html#services">Услуги и цены</a>
+            <a href="index.html#contacts">Как проехать</a>
+        </nav>
+        <div class="header-right">
+            <div class="phone-wrap">
+                <a href="tel:+79178986267" class="phone font-head">+7 (917) 898-62-67</a>
+                <button type="button" onclick="copyText('+7 (917) 898-62-67', 'Телефон')" class="copy-mini font-mono">КОПИРОВАТЬ</button>
+            </div>
+            <button onclick="openModal('Подбор запчасти по VIN')" class="btn-red">Подбор по VIN</button>
+        </div>
+    </div>
+</header>
+
+<section class="parts-sec" style="min-height: 85vh; padding-top: 64px;">
+    <div class="container">
+        <div class="sec-head">
+            <span class="bg-num font-head">01</span>
+            <div>
+                <span class="sec-tag font-mono">// СКЛАД И ПОИСК ПО АРТИКУЛУ</span>
+                <h1 class="sec-title font-head">КАТАЛОГ ГРУЗОВЫХ ЗАПЧАСТЕЙ</h1>
+            </div>
+            <p class="sec-desc">Выберите марку грузовика или введите код детали. Актуальное наличие и цены обновляются автоматически.</p>
+        </div>
+
+        <div class="brand-tabs font-mono">
+            <button type="button" class="b-tab active" onclick="filterBrand(this, '')">ПОПУЛЯРНОЕ</button>
+            <button type="button" class="b-tab" onclick="filterBrand(this, 'SITRAK')">SITRAK</button>
+            <button type="button" class="b-tab" onclick="filterBrand(this, 'HOWO')">HOWO</button>
+            <button type="button" class="b-tab" onclick="filterBrand(this, 'SHACMAN')">SHACMAN</button>
+            <button type="button" class="b-tab" onclick="filterBrand(this, 'FAW')">FAW</button>
+            <button type="button" class="b-tab" onclick="filterBrand(this, 'DONGFENG')">DONGFENG</button>
+            <button type="button" class="b-tab" onclick="filterBrand(this, 'FOTON')">FOTON</button>
+            <button type="button" class="b-tab" onclick="filterBrand(this, 'BPW')">ОСИ BPW / SAF</button>
+            <button type="button" class="b-tab" onclick="filterBrand(this, 'Фильтр')">ФИЛЬТРЫ</button>
+            <button type="button" class="b-tab" onclick="filterBrand(this, 'Колодка')">ТОРМОЗА</button>
+        </div>
+
+        <form class="parts-search" onsubmit="searchParts(event)">
+            <input type="text" id="part-query" placeholder="Введите код / артикул или название (например: PL420, K2841, 200V055040108, колодки)..." class="input parts-input">
+            <button type="submit" class="btn-red">Найти деталь</button>
+        </form>
+
+        <div id="parts-grid" class="parts-grid"></div>
+    </div>
+</section>
+
+<div class="copy" style="margin-top: 0;">
+    <div class="container copy-inner font-mono">
+        <div>© 2026 «РЕМЗОНА» // ОТДЕЛ ЗАПЧАСТЕЙ</div>
+        <div>НАБЕРЕЖНЫЕ ЧЕЛНЫ • ПРОМЫШЛЕННАЯ, 20/1</div>
+    </div>
+</div>
+
+<div id="toast" class="toast font-mono">СКОПИРОВАНО В БУФЕР</div>
+
+<div id="modal" class="modal-bg">
+    <div class="modal-box">
+        <button onclick="closeModal()" class="modal-close">✕</button>
+        <span class="sec-tag font-mono">// ЗАКАЗ ЗАПЧАСТИ</span>
+        <h3 id="modal-title" class="font-head modal-h3" style="font-size: 22px;">ЗАКАЗАТЬ ДЕТАЛЬ</h3>
+        <form id="lead-form" onsubmit="sendForm(event)">
+            <input type="text" id="client-name" required placeholder="Ваше имя / Компания" class="input">
+            <input type="tel" id="client-phone" required placeholder="+7 (___) ___-__-__" maxlength="18" class="input">
+            <textarea rows="3" id="client-problem" placeholder="Количество штук, VIN или комментарий к заказу..." class="input textarea"></textarea>
+            <button type="submit" id="submit-btn" class="btn-red w-full">Отправить заказ</button>
+        </form>
+        <div id="form-ok" class="form-ok">
+            <div class="ok-icon font-mono">[✓]</div>
+            <h4 class="font-head ok-title">Заказ принят</h4>
+            <p class="text-gray text-sm mb-20">Менеджер по запчастям свяжется с вами по номеру +7 (917) 898-62-67.</p>
+            <button onclick="closeModal()" class="btn-outline btn-sm">Закрыть</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

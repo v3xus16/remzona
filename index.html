@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>РемЗона — Грузовой автосервис в Набережных Челнах</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111111'/%3E%3Crect x='2' y='2' width='60' height='60' fill='none' stroke='%23B81D24' stroke-width='4'/%3E%3Ctext x='32' y='43' font-family='Arial Black, sans-serif' font-weight='900' font-size='28' text-anchor='middle' fill='%23FFFFFF'%3EР%3Ctspan fill='%23B81D24'%3EЗ%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="container header-inner">
+        <div class="header-left">
+            <a href="#" class="logo font-head">РЕМ<span>ЗОНА</span></a>
+            <div class="live-status font-mono">
+                <span id="status-dot" class="dot"></span>
+                <span id="status-text">ПН–ПТ 08:00–17:00 • ЧЕЛНЫ</span>
+            </div>
+        </div>
+        <nav class="nav">
+            <a href="catalog.html" style="color: #fff;">Каталог запчастей</a>
+            <a href="#about">О техцентре</a>
+            <a href="#services">Услуги и цены</a>
+            <a href="#contacts">Как проехать</a>
+        </nav>
+        <div class="header-right">
+            <div class="phone-wrap">
+                <a href="tel:+79178986267" class="phone font-head">+7 (917) 898-62-67</a>
+                <button type="button" onclick="copyText('+7 (917) 898-62-67', 'Телефон')" class="copy-mini font-mono">КОПИРОВАТЬ</button>
+            </div>
+            <button onclick="openModal('Запись на ремонт')" class="btn-red">Записаться в бокс</button>
+        </div>
+    </div>
+</header>
+
+<section class="hero-full">
+    <div class="container">
+        <div class="banner-seamless">
+            <img src="img/banner.jpg" alt="РемЗона — ТО и ремонт грузовиков в Челнах">
+        </div>
+        <div class="hero-bar">
+            <div class="hero-note">
+                <span class="tag-red font-mono">// ДИЗЕЛЬНЫЙ АВТОСЕРВИС • ТЯГАЧИ, ПРИЦЕПЫ И СПЕЦТЕХНИКА</span>
+                <p>Обслуживаем европейские, китайские и отечественные грузовики. Делаем фото- и видеоотчет дефектовки при разборке узлов.</p>
+            </div>
+            <div class="hero-actions">
+                <button onclick="openModal('Записаться на ремонт')" class="btn-red">Записаться на ремонт</button>
+                <a href="catalog.html" class="btn-outline">Каталог запчастей</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="facts">
+    <div class="container facts-grid">
+        <div class="fact-item spot"><div class="fact-num font-head">ТЯГАЧИ И ПРИЦЕПЫ</div><div class="fact-txt">Комплексный ремонт сцепки: от ДВС и КПП до пневматики прицепа</div></div>
+        <div class="fact-item spot"><div class="fact-num font-head">РАЗВАЛ-СХОЖДЕНИЕ</div><div class="fact-txt">Регулировка геометрии осей грузовиков и полуприцепов</div></div>
+        <div class="fact-item spot"><div class="fact-num font-head">ДИЗЕЛЬ-СЕРВИС</div><div class="fact-txt">Ремонт ГБЦ, замена ГРМ, чистка и ремонт форсунок и топливной</div></div>
+        <div class="fact-item spot"><div class="fact-num font-head">ОФИЦИАЛЬНО</div><div class="fact-txt">Оплата картой или по счету, заказ-наряды, гарантия на работы</div></div>
+    </div>
+</section>
+
+<section id="brands" class="brands">
+    <div class="container brands-inner">
+        <div class="brands-label font-mono">[ ПРОФИЛЬНЫЕ МАРКИ ]</div>
+        <div class="brands-list font-head">SCANIA <span>/</span> VOLVO <span>/</span> MAN <span>/</span> MERCEDES <span>/</span> КАМАЗ <span>/</span> HOWO <span>/</span> SITRAK <span>/</span> SHACMAN <span>/</span> МАЗ <span>/</span> СПЕЦТЕХНИКА</div>
+    </div>
+</section>
+<section id="about" class="about-sec">
+    <div class="container about-grid">
+        <div class="about-info">
+            <span class="sec-tag font-mono">// О ТЕХЦЕНТРЕ РЕМЗОНА</span>
+            <h2 class="sec-title font-head mb-20">ПРОФИЛЬНЫЙ ЦЕХ В СЕРДЦЕ КАМАЗА</h2>
+            <p class="about-text">Мы работаем в промзоне Набережных Челнов и специализируемся на тяжелой коммерческой технике. Знаем слабые места европейских тягачей, китайских самосвалов и отечественных КАМАЗов.</p>
+            <p class="about-text">В распоряжении цеха — полноразмерные смотровые ямы, кран-балки, дилерские диагностические сканеры и стенды регулировки осей. Беремся за сложный ремонт агрегатов, от которого отказываются обычные СТО.</p>
+            <div class="about-stats font-mono">
+                <div class="stat-box">
+                    <span class="stat-val">100%</span>
+                    <span class="stat-lbl">ГАРАНТИЯ НА УЗЛЫ</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-val">4.5 М</span>
+                    <span class="stat-lbl">ВЫСОТА ВОРОТ БОКСА</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="studio-chamber" id="studio-chamber">
+            <div class="kamaz-wrap" id="kamaz-wrap">
+                <div class="tire-shadow"></div>
+                <img id="kamaz-img" src="img/kamaz.png" alt="КАМАЗ 65115 в техцентре РемЗона">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="services" class="section">
+    <div class="container">
+        <div class="sec-head">
+            <span class="bg-num font-head">01</span>
+            <div>
+                <span class="sec-tag font-mono">01 // РАБОТЫ И БАЗОВЫЕ РАСЦЕНКИ</span>
+                <h2 class="sec-title font-head">УСЛУГИ ТЕХЦЕНТРА</h2>
+            </div>
+            <p class="sec-desc">Нажмите на направление, чтобы посмотреть перечень работ и фото. Смету фиксируем до начала ремонта.</p>
+        </div>
+
+        <div class="srv-list">
+            <div class="srv-row spot open" onclick="toggleRow(this)">
+                <div class="srv-top">
+                    <span class="srv-idx font-mono">01</span>
+                    <h3 class="srv-name font-head">Ремонт двигателей и топливной</h3>
+                    <span class="srv-price font-mono">от 15 000 ₽</span>
+                    <span class="srv-arrow font-mono">+</span>
+                </div>
+                <div class="srv-body"><div class="srv-inner">
+                    <div class="srv-info">
+                        <p>Капитальный и текущий ремонт дизельных ДВС, замена ГРМ, ремонт ГБЦ и радиаторов, чистка и ремонт форсунок, топливной системы.</p>
+                        <button type="button" onclick="event.stopPropagation(); openModal('Ремонт двигателей')" class="btn-red btn-sm">Записать на ремонт</button>
+                    </div>
+                    <div class="srv-photo"><img src="img/motor.jpg" alt="Ремонт двигателей"></div>
+                </div></div>
+            </div>
+
+            <div class="srv-row spot" onclick="toggleRow(this)">
+                <div class="srv-top">
+                    <span class="srv-idx font-mono">02</span>
+                    <h3 class="srv-name font-head">Ремонт грузовиков и прицепов</h3>
+                    <span class="srv-price font-mono">от 4 500 ₽</span>
+                    <span class="srv-arrow font-mono">+</span>
+                </div>
+                <div class="srv-body"><div class="srv-inner">
+                    <div class="srv-info">
+                        <p>Ремонт КПП и сцепления, переборка ходовой части, диагностика и ремонт пневмосистемы, тормозов, развал-схождение, удаление катализаторов.</p>
+                        <button type="button" onclick="event.stopPropagation(); openModal('Ремонт грузовиков и прицепов')" class="btn-red btn-sm">Записать на ремонт</button>
+                    </div>
+                    <div class="srv-photo"><img src="img/truck.jpg" alt="Ремонт грузовиков"></div>
+                </div></div>
+            </div>
+
+            <div class="srv-row spot" onclick="toggleRow(this)">
+                <div class="srv-top">
+                    <span class="srv-idx font-mono">03</span>
+                    <h3 class="srv-name font-head">Автоэлектрика и кондиционеры</h3>
+                    <span class="srv-price font-mono">от 3 000 ₽</span>
+                    <span class="srv-arrow font-mono">+</span>
+                </div>
+                <div class="srv-body"><div class="srv-inner">
+                    <div class="srv-info">
+                        <p>Поиск обрывов и ремонт жгутов проводки, ремонт стартеров, генераторов, блоков управления. Диагностика, ремонт и заправка автокондиционеров.</p>
+                        <button type="button" onclick="event.stopPropagation(); openModal('Автоэлектрика')" class="btn-red btn-sm">Записать на ремонт</button>
+                    </div>
+                    <div class="srv-photo"><img src="img/electro.jpg" alt="Автоэлектрика"></div>
+                </div></div>
+            </div>
+
+            <div class="srv-row spot" onclick="toggleRow(this)">
+                <div class="srv-top">
+                    <span class="srv-idx font-mono">04</span>
+                    <h3 class="srv-name font-head">Грузовой шиномонтаж</h3>
+                    <span class="srv-price font-mono">от 1 200 ₽</span>
+                    <span class="srv-arrow font-mono">+</span>
+                </div>
+                <div class="srv-body"><div class="srv-inner">
+                    <div class="srv-info">
+                        <p>Шиномонтаж колес R17.5–R24, точная балансировка, нарезка протектора, вулканизация и ремонт боковых порезов грузовых шин.</p>
+                        <button type="button" onclick="event.stopPropagation(); openModal('Шиномонтаж')" class="btn-red btn-sm">Записать на пост</button>
+                    </div>
+                    <div class="srv-photo"><img src="img/tire.jpg" alt="Шиномонтаж"></div>
+                </div></div>
+            </div>
+
+            <div class="srv-row spot" onclick="toggleRow(this)">
+                <div class="srv-top">
+                    <span class="srv-idx font-mono">05</span>
+                    <h3 class="srv-name font-head">Сварочные работы и рамы</h3>
+                    <span class="srv-price font-mono">от 2 500 ₽</span>
+                    <span class="srv-arrow font-mono">+</span>
+                </div>
+                <div class="srv-body"><div class="srv-inner">
+                    <div class="srv-info">
+                        <p>Аргонодуговая и полуавтоматическая сварка. Ремонт и усиление рам, кронштейнов, алюминиевых топливных баков, кузовов полуприцепов и глушителей.</p>
+                        <button type="button" onclick="event.stopPropagation(); openModal('Сварочные работы')" class="btn-red btn-sm">Записать на сварку</button>
+                    </div>
+                    <div class="srv-photo"><img src="img/weld.jpg" alt="Сварочные работы"></div>
+                </div></div>
+            </div>
+
+            <div class="srv-row spot" onclick="toggleRow(this)">
+                <div class="srv-top">
+                    <span class="srv-idx font-mono">06</span>
+                    <h3 class="srv-name font-head">Базовое ТО и диагностика</h3>
+                    <span class="srv-price font-mono">от 2 000 ₽</span>
+                    <span class="srv-arrow font-mono">+</span>
+                </div>
+                <div class="srv-body"><div class="srv-inner">
+                    <div class="srv-info">
+                        <p>Компьютерная диагностика в боксе, регламентная замена масла в ДВС, КПП и редукторах, замена фильтров, антифриза и шприцевание узлов.</p>
+                        <button type="button" onclick="event.stopPropagation(); openModal('Базовое ТО и диагностика')" class="btn-red btn-sm">Записать на ТО</button>
+                    </div>
+                    <div class="srv-photo"><img src="img/diag.jpg" alt="Базовое ТО"></div>
+                </div></div>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="approach" class="approach-sec">
+    <div class="container">
+        <div class="sec-head">
+            <span class="bg-num font-head">02</span>
+            <div>
+                <span class="sec-tag font-mono">02 // ПРИНЦИПЫ РАБОТЫ</span>
+                <h2 class="sec-title font-head">БЕЗ СКАЗОК И «ВОЗДУХА»</h2>
+            </div>
+            <p class="sec-desc">Мы знаем, сколько стоит каждый час простоя груженой фуры. Поэтому не тянем время и не придумываем несуществующие поломки.</p>
+        </div>
+        <div class="arch-grid-3">
+            <div class="rule-box spot"><div class="rule-num font-mono">01</div><h3 class="font-head">Видео дефектовки в мессенджер</h3><p>Если водитель в рейсе, а механик в офисе — снимаем на видео люфты, течи и изношенные детали до замены. Старые запчасти отдаем.</p></div>
+            <div class="rule-box spot"><div class="rule-num font-mono">02</div><h3 class="font-head">Прямой разговор с мастером</h3><p>Вы общаетесь напрямую со старшим мастером цеха, который ведет вашу машину от заезда в бокс до выезда.</p></div>
+            <div class="rule-box spot"><div class="rule-num font-mono">03</div><h3 class="font-head">Запчасти без накрутки x3</h3><p>Можем поставить ваши запчасти или подобрать свои (оригинал / проверенный аналог) по ценам оптовых поставщиков Челнов.</p></div>
+        </div>
+    </div>
+</section>
+
+<section id="infra" class="infra-sec">
+    <div class="container split-12">
+        <div style="position: relative;">
+            <span class="bg-num font-head" style="top: -30px;">03</span>
+            <span class="sec-tag font-mono">03 // ОСНАЩЕНИЕ И СЕРВИС</span>
+            <h2 class="sec-title font-head mb-20">ИНФРАСТРУКТУРА ЦЕХА</h2>
+            <p class="text-gray mb-28">Официальный дизельный автосервис в промзоне Набережных Челнов. Удобный заезд для крупногабаритного транспорта, парковка на территории.</p>
+            <div class="work-time">
+                <div class="font-head work-title">График работы цеха:</div>
+                <div class="text-gray text-sm font-mono" style="margin-top: 8px; line-height: 1.7;">
+                    <span style="color: #fff;">ПН – ПТ:</span> 08:00 — 17:00<br>
+                    <span style="color: var(--red);">СБ – ВС:</span> ВЫХОДНОЙ
+                </div>
+            </div>
+        </div>
+
+        <div class="infra-grid">
+            <div class="infra-item spot"><span class="check font-mono">[✓]</span><div><h3 class="font-head">Парковка</h3><p>Стоянка для тягачей и прицепов на территории</p></div></div>
+            <div class="infra-item spot"><span class="check font-mono">[✓]</span><div><h3 class="font-head">Оплата картой</h3><p>Терминал в цеху, наличный и безналичный расчет</p></div></div>
+            <div class="infra-item spot"><span class="check font-mono">[✓]</span><div><h3 class="font-head">Официальный автосервис</h3><p>Дизельный сервис, заказ-наряды и закрывающие акты</p></div></div>
+            <div class="infra-item spot"><span class="check font-mono">[✓]</span><div><h3 class="font-head">Гарантия</h3><p>Официальная гарантия на выполненные работы</p></div></div>
+            <div class="infra-item spot"><span class="check font-mono">[✓]</span><div><h3 class="font-head">Можно с собакой</h3><p>Лояльное отношение к водителям с питомцами</p></div></div>
+            <div class="infra-item spot"><span class="check font-mono">[✓]</span><div><h3 class="font-head">Предварительная запись</h3><p>Заезд в бокс без ожидания в живой очереди</p></div></div>
+        </div>
+    </div>
+</section>
+
+<footer id="contacts">
+    <div class="container split-12">
+        <div style="position: relative;">
+            <span class="bg-num font-head" style="top: -30px;">04</span>
+            <span class="sec-tag font-mono">04 // ЛОКАЦИЯ И ЗАЕЗД</span>
+            <h2 class="sec-title font-head mb-32">КОНТАКТЫ</h2>
+            <div class="contact-block">
+                <div class="label-row">
+                    <span class="contact-label font-mono">АДРЕС ЦЕХА</span>
+                    <button type="button" onclick="copyText('Набережные Челны, Промышленная ул., 20/1', 'Адрес')" class="copy-btn font-mono">[ СКОПИРОВАТЬ АДРЕС ]</button>
+                </div>
+                <div class="contact-val font-head">Промышленная ул., 20/1, Набережные Челны</div>
+                <div class="coords font-mono">GPS: 55.701150° N, 52.456100° E</div>
+                <p class="route-hint">Ориентир: поворот с ул. Промышленной (напротив ТЭЦовского проезда) вглубь базы рядом с «Кади Трейд» (корп. 20/4, 20/5).</p>
+            </div>
+            <div class="contact-block">
+                <div class="label-row">
+                    <span class="contact-label font-mono">ТЕЛЕФОН ДЛЯ ЗАПИСИ</span>
+                    <button type="button" onclick="copyText('+7 (917) 898-62-67', 'Номер телефона')" class="copy-btn font-mono">[ СКОПИРОВАТЬ НОМЕР ]</button>
+                </div>
+                <a href="tel:+79178986267" class="contact-val font-head phone-big">+7 (917) 898-62-67</a>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px;">
+                <button onclick="openModal('Запись на ремонт')" class="btn-red">Записаться на ремонт</button>
+                <a href="#" target="_blank" class="btn-outline js-map-link">Открыть в Навигаторе</a>
+            </div>
+        </div>
+
+        <div class="map-box">
+            <iframe id="map-frame" src=""></iframe>
+            <div class="map-pin font-mono">РЕМЗОНА • ПРОМЫШЛЕННАЯ, 20/1</div>
+        </div>
+    </div>
+
+    <div class="copy">
+        <div class="container copy-inner font-mono">
+            <div>© 2026 «РЕМЗОНА» // ГРУЗОВОЙ ТЕХЦЕНТР</div>
+            <div>НАБЕРЕЖНЫЕ ЧЕЛНЫ • ПН–ПТ 08:00–17:00</div>
+        </div>
+    </div>
+</footer>
+
+<div class="mobile-bar">
+    <a href="tel:+79178986267" class="m-btn">Позвонить</a>
+    <a href="catalog.html" class="m-btn">Запчасти</a>
+    <button onclick="openModal('Запись на ремонт')" class="m-btn m-btn-red">В бокс</button>
+</div>
+
+<div id="toast" class="toast font-mono">СКОПИРОВАНО В БУФЕР</div>
+
+<div id="modal" class="modal-bg">
+    <div class="modal-box">
+        <button onclick="closeModal()" class="modal-close">✕</button>
+        <span class="sec-tag font-mono">// ПРЯМАЯ СВЯЗЬ С ЦЕХОМ</span>
+        <h3 id="modal-title" class="font-head modal-h3">ЗАПИСАТЬСЯ НА РЕМОНТ</h3>
+        <form id="lead-form" onsubmit="sendForm(event)">
+            <input type="text" id="client-name" required placeholder="Ваше имя / Компания" class="input">
+            <input type="tel" id="client-phone" required placeholder="+7 (___) ___-__-__" maxlength="18" class="input">
+            <div class="chips-label font-mono">ЧАСТЫЕ ОБРАЩЕНИЯ:</div>
+            <div class="chips-wrap">
+                <button type="button" class="chip" onclick="addProblem(this, 'Уходит воздух (пневматика)')">Уходит воздух</button>
+                <button type="button" class="chip" onclick="addProblem(this, 'Не заводится / электрика')">Не заводится</button>
+                <button type="button" class="chip" onclick="addProblem(this, 'Ремонт ДВС / форсунок')">ДВС / форсунки</button>
+                <button type="button" class="chip" onclick="addProblem(this, 'КПП / сцепление / ходовая')">КПП / ходовая</button>
+                <button type="button" class="chip" onclick="addProblem(this, 'Развал-схождение')">Развал-схождение</button>
+                <button type="button" class="chip" onclick="addProblem(this, 'Плановое ТО / замена масла')">Плановое ТО</button>
+            </div>
+            <textarea rows="3" id="client-problem" placeholder="Марка грузовика и суть поломки..." class="input textarea"></textarea>
+            <button type="submit" id="submit-btn" class="btn-red w-full">Отправить заявку</button>
+        </form>
+        <div id="form-ok" class="form-ok">
+            <div class="ok-icon font-mono">[✓]</div>
+            <h4 class="font-head ok-title">Заявка принята</h4>
+            <p class="text-gray text-sm mb-20">Мастер свяжется с вами в рабочее время (Пн–Пт 08:00–17:00) по номеру +7 (917) 898-62-67.</p>
+            <button onclick="closeModal()" class="btn-outline btn-sm">Закрыть</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
