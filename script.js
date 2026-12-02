@@ -60,7 +60,6 @@ async function sendForm(e) {
     const header = isOrder ? '📦 ЗАКАЗ ЗАПЧАСТИ — РЕМЗОНА' : '🔧 ЗАЯВКА НА РЕМОНТ — РЕМЗОНА';
     const itemLabel = isOrder ? 'Деталь' : 'Услуга';
     const noteLabel = isOrder ? '💬 Комментарий' : '🚛 Поломка';
-
     const text = `${header}\n\n📌 ${itemLabel}: ${currentService}\n👤 Клиент: ${name}\n📞 Телефон: ${phoneInput.value}\n${noteLabel}: ${problem}`;
 
     submitBtn.textContent = 'Отправка...';
